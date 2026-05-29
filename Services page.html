@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>YWB Services</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:black;
+overflow-x:hidden;
+color:white;
+}
+
+/* SERVICES PAGE */
+
+.services-page{
+position:relative;
+min-height:100vh;
+padding:20px;
+background:url('YOUR-SERVICES-BG.jpg');
+background-size:cover;
+background-position:center;
+overflow:hidden;
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.78);
+backdrop-filter:blur(4px);
+}
+
+/* HEADER */
+
+header{
+position:relative;
+z-index:10;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+}
+
+/* LOGO */
+
+.logo-area{
+width:120px;
+height:120px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.logo{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+}
+
+/* MENU BUTTON */
+
+.menu-btn{
+font-size:55px;
+cursor:pointer;
+color:white;
+text-shadow:0 0 15px cyan;
+}
+
+/* MENU */
+
+.menu-box{
+position:fixed;
+top:0;
+right:-300px;
+width:260px;
+height:100%;
+background:rgba(0,0,0,0.95);
+backdrop-filter:blur(10px);
+padding-top:120px;
+transition:0.5s;
+z-index:999;
+box-shadow:0 0 25px cyan;
+}
+
+.menu-box a{
+display:block;
+color:white;
+text-decoration:none;
+font-size:30px;
+padding:25px;
+border-bottom:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+.menu-box a:hover{
+background:cyan;
+color:black;
+padding-left:40px;
+}
+
+/* TITLE */
+
+.services-title{
+position:relative;
+z-index:2;
+margin-top:80px;
+text-align:center;
+}
+
+.services-title h1{
+font-size:75px;
+text-shadow:0 0 30px #00e5ff;
+color:#00e5ff;
+margin-bottom:20px;
+}
+
+.services-title p{
+font-size:24px;
+line-height:45px;
+color:#ddd;
+}
+
+/* SERVICE BOXES */
+
+.services-container{
+position:relative;
+z-index:2;
+margin-top:60px;
+display:flex;
+flex-direction:column;
+gap:35px;
+}
+
+.service-box{
+background:rgba(255,255,255,0.08);
+padding:35px;
+border-radius:25px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 25px rgba(0,229,255,0.3);
+transition:0.4s;
+}
+
+.service-box:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px cyan;
+}
+
+.service-box h2{
+font-size:40px;
+color:#00e5ff;
+margin-bottom:20px;
+}
+
+.service-box p{
+font-size:22px;
+line-height:42px;
+color:#ddd;
+}
+
+/* SPECIAL TAG */
+
+.tag{
+display:inline-block;
+margin-top:20px;
+padding:10px 25px;
+background:#00e5ff;
+color:black;
+font-weight:bold;
+border-radius:30px;
+font-size:18px;
+box-shadow:0 0 20px #00e5ff;
+}
+
+/* EXTRA IDEA SECTION */
+
+.idea-section{
+position:relative;
+z-index:2;
+margin-top:80px;
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 25px rgba(0,229,255,0.3);
+}
+
+.idea-section h2{
+font-size:45px;
+color:#00e5ff;
+margin-bottom:25px;
+text-shadow:0 0 20px #00e5ff;
+}
+
+.idea-section p{
+font-size:24px;
+line-height:45px;
+color:#ddd;
+}
+
+/* CONTACT BUTTON */
+
+.contact-btn{
+position:relative;
+z-index:2;
+display:block;
+width:280px;
+margin:70px auto;
+text-align:center;
+padding:22px;
+background:#00e5ff;
+color:black;
+font-size:25px;
+font-weight:bold;
+border-radius:50px;
+text-decoration:none;
+box-shadow:0 0 25px #00e5ff;
+transition:0.3s;
+}
+
+
+/* WHATSAPP BUTTON */
+
+.whatsapp-btn{
+position:fixed;
+bottom:100px;
+right:20px;
+width:70px;
+height:70px;
+background:#25D366;
+color:white;
+font-size:35px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+text-decoration:none;
+box-shadow:0 0 25px #25D366;
+z-index:999;
+animation:jump 2s infinite;
+}
+
+/* CALL BUTTON */
+
+.call-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:70px;
+height:70px;
+background:#00e5ff;
+color:black;
+font-size:35px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+text-decoration:none;
+box-shadow:0 0 25px #00e5ff;
+z-index:999;
+animation:jump 2s infinite;
+}
+
+.contact-btn:hover{
+transform:scale(1.08);
+}
+
+/* FLOATING DOTS */
+
+.dot{
+position:absolute;
+border-radius:50%;
+animation:move 6s infinite alternate;
+z-index:1;
+}
+
+.red{
+width:22px;
+height:22px;
+background:red;
+top:220px;
+left:30px;
+box-shadow:0 0 20px red;
+}
+
+.cyan{
+width:24px;
+height:24px;
+background:cyan;
+top:550px;
+left:55%;
+box-shadow:0 0 20px cyan;
+}
+
+.yellow{
+width:20px;
+height:20px;
+background:yellow;
+top:950px;
+right:40px;
+box-shadow:0 0 20px yellow;
+}
+
+.pink{
+width:18px;
+height:18px;
+background:pink;
+top:1400px;
+left:20px;
+box-shadow:0 0 20px pink;
+}
+
+/* LAPTOP RESPONSIVE SYSTEM */
+
+@media screen and (min-width: 768px){
+
+.contact-box,
+.special-message,
+.info-box{
+max-width:900px;
+margin:auto;
+}
+
+.contact-title h1{
+font-size:90px;
+}
+
+.contact-title p{
+font-size:30px;
+line-height:55px;
+max-width:900px;
+margin:auto;
+}
+
+.info-box h2{
+font-size:45px;
+}
+
+.info-box p{
+font-size:28px;
+line-height:50px;
+}
+
+.contact-buttons{
+flex-direction:row;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.btn{
+width:260px;
+}
+
+.logo-area{
+width:150px;
+height:150px;
+}
+
+.menu-box{
+width:320px;
+}
+
+}
+
+@keyframes move{
+
+0%{
+transform:translateY(0px);
+}
+
+100%{
+transform:translateY(-50px);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="services-page">
+
+<div class="overlay"></div>
+
+<!-- FLOATING DOTS -->
+
+<div class="dot red"></div>
+<div class="dot cyan"></div>
+<div class="dot yellow"></div>
+<div class="dot pink"></div>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo-area">
+
+<img src="page.png" class="logo">
+
+</div>
+
+<div class="menu-btn" onclick="openMenu()">
+
+☰
+
+</div>
+
+</header>
+
+<!-- MENU -->
+
+<div class="menu-box" id="menuBox">
+
+<a href="index.html">Home</a>
+
+<a href="About page.html">About</a>
+
+<a href="">Services</a>
+
+<a href="Contact page.html">Contact</a>
+
+</div></>
+
+<!-- TITLE -->
+
+<div class="services-title">
+
+<h1>
+
+Our Premium Services
+
+</h1>
+
+<p>
+
+We provide futuristic digital services, modern branding systems,
+creative website development, responsive UI design,
+and premium business solutions for modern companies.
+
+</p>
+
+</div>
+
+<!-- SERVICE BOXES -->
+
+<div class="services-container">
+
+<div class="service-box">
+
+<h2>
+
+Website Development
+
+</h2>
+
+<p>
+
+We create premium responsive websites,
+modern ecommerce stores, futuristic landing pages,
+animated user interfaces, and high-speed business platforms
+with professional design systems and smooth performance.
+
+</p>
+
+<div class="tag">
+
+Modern UI Design
+
+</div>
+
+</div>
+
+<div class="service-box">
+
+<h2>
+
+Graphic Designing
+
+</h2>
+
+<p>
+
+We design logos, posters, social media banners,
+business branding kits, creative advertisements,
+premium digital artwork, and modern visual concepts
+for businesses and online brands.
+
+</p>
+
+<div class="tag">
+
+Creative Branding
+
+</div>
+
+</div>
+
+<div class="service-box">
+
+<h2>
+
+UI / UX Experience
+
+</h2>
+
+<p>
+
+We build smooth user experiences,
+modern layouts, clean interface systems,
+futuristic navigation styles, interactive sections,
+and professional designs that improve customer engagement.
+
+</p>
+
+<div class="tag">
+
+Interactive Experience
+
+</div>
+
+</div>
+
+<div class="service-box">
+
+<h2>
+
+Business Branding
+
+</h2>
+
+<p>
+
+We help businesses grow digitally through
+modern branding identity, premium visual systems,
+professional marketing design, online business strategy,
+and creative digital presentation methods.
+
+</p>
+
+<div class="tag">
+
+Premium Strategy
+
+</div>
+
+</div>
+
+</div>
+
+<!-- EXTRA SECTION -->
+
+<div class="idea-section">
+
+<h2>
+
+Why Our Services Are Different?
+
+</h2>
+
+<p>
+
+Our services are built with premium quality,
+modern cyber style design, futuristic animations,
+creative layouts, glowing interface systems,
+and responsive structures that make your business
+look powerful, professional, and modern online.
+
+</p>
+
+</div>
+
+<!-- CONTACT BUTTON -->
+
+<a href=" Contact page.html" class="contact-btn">
+
+Start Your Project contact me !
+
+</a>
+
+</section>
+
+<!-- WHATSAPP BUTTON -->
+
+<a href="https://wa.me/923131918769" class="whatsapp-btn">
+
+💬
+
+</a>
+
+<!-- CALL BUTTON -->
+
+<a href="tel:+923131918769" class="call-btn">
+
+📞
+
+</a>
+    
+
+<script>
+
+/* MENU */
+
+function openMenu(){
+
+var menu = document.getElementById("menuBox");
+
+if(menu.style.right == "0px"){
+
+menu.style.right = "-300px";
+
+}else{
+
+menu.style.right = "0px";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>YWB Home Page</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:black;
+overflow-x:hidden;
+color:white;
+}
+
+/* HOME PAGE */
+
+.home-page{
+position:relative;
+min-height:100vh;
+padding:20px;
+background:url('YOUR-BACKGROUND.jpg');
+background-size:cover;
+background-position:center;
+overflow:hidden;
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+backdrop-filter:blur(3px);
+}
+
+/* HEADER */
+
+header{
+position:relative;
+z-index:10;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+}
+
+/* LOGO AREA */
+
+.logo-area{
+width:120px;
+height:120px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* LOGO */
+
+.logo{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+}
+
+/* MENU BUTTON */
+
+.menu-btn{
+font-size:55px;
+cursor:pointer;
+color:white;
+text-shadow:0 0 15px cyan;
+}
+ 
+/* MENU BOX */
+
+.menu-box{
+position:fixed;
+top:0;
+right:-300px;
+width:260px;
+height:100%;
+background:rgba(0,0,0,0.95);
+backdrop-filter:blur(10px);
+padding-top:120px;
+transition:0.5s;
+z-index:999;
+box-shadow:0 0 25px #00e5ff;
+}
+
+.menu-box a{
+display:block;
+padding:25px;
+font-size:30px;
+color:white;
+text-decoration:none;
+border-bottom:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+.menu-box a:hover{
+background:#00e5ff;
+color:black;
+padding-left:35px;
+} 
+
+
+/* CLOSE BUTTON */
+
+.close-btn{
+position:absolute;
+top:20px;
+right:25px;
+font-size:45px;
+cursor:pointer;
+color:white;
+}
+
+/* HERO SECTION */
+
+.hero{
+position:relative;
+z-index:2;
+margin-top:80px;
+}
+
+/* SMALL TEXT */
+
+.small-text{
+font-size:22px;
+letter-spacing:4px;
+color:#00e5ff;
+margin-bottom:20px;
+}
+
+/* MAIN TITLE */
+
+.main-title{
+font-size:75px;
+line-height:95px;
+text-shadow:0 0 30px #00e5ff;
+margin-bottom:30px;
+}
+
+/* PARAGRAPH */
+
+.hero-text{
+font-size:24px;
+line-height:45px;
+color:#ddd;
+margin-bottom:40px;
+}
+
+/* BUTTONS */
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn1,
+.btn2{
+padding:18px 35px;
+border-radius:50px;
+font-size:22px;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btn1{
+background:#00e5ff;
+color:black;
+box-shadow:0 0 20px #00e5ff;
+}
+
+.btn2{
+border:2px solid #00e5ff;
+color:white;
+}
+
+.btn1:hover,
+.btn2:hover{
+transform:scale(1.05);
+}
+
+
+/* GLASS BOX */
+
+.glass-box{
+position:relative;
+z-index:2;
+margin-top:70px;
+padding:30px;
+background:rgba(255,255,255,0.08);
+border-radius:25px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 20px rgba(0,229,255,0.3);
+}
+
+.glass-box h2{
+font-size:38px;
+color:#00e5ff;
+margin-bottom:20px;
+}
+
+.glass-box p{
+font-size:22px;
+line-height:40px;
+}
+
+/* CARDS */
+
+.bottom-cards{
+position:relative;
+z-index:2;
+display:flex;
+flex-direction:column;
+gap:25px;
+margin-top:50px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,229,255,0.3);
+}
+
+.card h2{
+font-size:50px;
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:24px;
+}
+
+/* FLOATING DOTS */
+
+.dot{
+position:absolute;
+border-radius:50%;
+animation:move 6s infinite alternate;
+z-index:1;
+}
+
+.red{
+width:22px;
+height:22px;
+background:red;
+top:250px;
+left:30px;
+box-shadow:0 0 20px red;
+}
+
+.cyan{
+width:24px;
+height:24px;
+background:cyan;
+top:500px;
+left:50%;
+box-shadow:0 0 20px cyan;
+}
+
+.yellow{
+width:20px;
+height:20px;
+background:yellow;
+top:800px;
+right:40px;
+box-shadow:0 0 20px yellow;
+}
+
+.pink{
+width:18px;
+height:18px;
+background:pink;
+top:1100px;
+left:20px;
+box-shadow:0 0 20px pink;
+}
+
+@keyframes move{
+
+0%{
+transform:translateY(0px);
+}
+
+100%{
+transform:translateY(-50px);
+}
+
+}
+
+/* LOGIN SYSTEM */
+
+.login-box{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.login-content{
+width:85%;
+background:#111;
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 25px #00e5ff;
+}
+
+.login-content h2{
+font-size:40px;
+margin-bottom:30px;
+color:#00e5ff;
+}
+
+.login-content input{
+width:100%;
+padding:18px;
+margin-bottom:20px;
+border:none;
+border-radius:15px;
+font-size:20px;
+background:#222;
+color:white;
+}
+
+.login-content button{
+width:100%;
+padding:18px;
+border:none;
+border-radius:15px;
+font-size:22px;
+font-weight:bold;
+background:#00e5ff;
+margin-top:10px;
+}
+
+.cancel-btn{
+background:red !important;
+color:white;
+}
+
+#errorText{
+margin-top:15px;
+font-size:20px;
+color:red;
+}
+
+/* WHATSAPP BUTTON */
+
+.whatsapp-btn{
+position:fixed;
+bottom:100px;
+right:20px;
+width:70px;
+height:70px;
+background:#25D366;
+color:white;
+font-size:35px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+text-decoration:none;
+box-shadow:0 0 25px #25D366;
+z-index:999;
+animation:jump 2s infinite;
+}
+
+/* CALL BUTTON */
+
+.call-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:70px;
+height:70px;
+background:#00e5ff;
+color:black;
+font-size:35px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+text-decoration:none;
+box-shadow:0 0 25px #00e5ff;
+z-index:999;
+animation:jump 2s infinite;
+}
+
+/* LAPTOP RESPONSIVE SYSTEM */
+
+@media screen and (min-width: 768px){
+
+.contact-box,
+.special-message,
+.info-box{
+max-width:900px;
+margin:auto;
+}
+
+.contact-title h1{
+font-size:90px;
+}
+
+.contact-title p{
+font-size:30px;
+line-height:55px;
+max-width:900px;
+margin:auto;
+}
+
+.info-box h2{
+font-size:45px;
+}
+
+.info-box p{
+font-size:28px;
+line-height:50px;
+}
+
+.contact-buttons{
+flex-direction:row;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.btn{
+width:260px;
+}
+
+.logo-area{
+width:150px;
+height:150px;
+}
+
+.menu-box{
+width:320px;
+}
+
+}
+
+/* ANIMATION */
+
+@keyframes jump{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="home-page">
+
+<div class="overlay"></div>
+
+<!-- FLOATING DOTS -->
+
+<div class="dot red"></div>
+<div class="dot cyan"></div>
+<div class="dot yellow"></div>
+<div class="dot pink"></div>
+
+<!-- HEADER -->
+
+<header>
+
+<!-- LOGO -->
+
+<div class="logo-area">
+
+<img src="page.png" class="logo">
+
+</div>
+
+<!-- MENU BUTTON -->
+
+<div class="menu-btn" onclick="openMenu()">
+    
+☰        
+   
+</div>
+</header>
+
+
+
+<!-- MENU -->
+
+<div class="menu-box" id="menuBox">
+
+<a>Home</a>
+
+<a href="About page.html">About</a>
+
+<a href="Services page.html">Services</a>
+
+<a href="Contact page.html">Contact</a>
+
+</div>
+
+
+
+
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<h3 class="small-text">
+
+WELCOME TO YWB AGENCY
+
+</h3>
+
+<h1 class="main-title">
+
+Modern Digital <br>
+Creative Studio
+
+</h1>
+
+<p class="hero-text">
+
+We create modern websites, premium business brands,
+responsive ecommerce stores, futuristic UI designs,
+professional graphic designs, animated landing pages,
+creative digital systems, and complete online business solutions
+for modern clients and companies around the world.
+
+</p>
+
+<div class="buttons">
+
+<a href="Services page.html" class="btn1">
+
+Our Services
+
+</a>
+
+<a href="Contact page.html" class="btn2">
+
+Contact Now
+
+</a>
+
+</div>
+
+</div>
+
+<!-- GLASS BOX -->
+
+<div class="glass-box">
+
+<h2>
+
+Why Choose YWB?
+
+</h2>
+
+<p>
+
+Fast Delivery • Premium Design • Modern UI • Mobile Responsive • Creative Branding
+
+</p>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="bottom-cards">
+
+<div class="card">
+
+<h2>500+</h2>
+
+<p>Projects</p>
+
+</div>
+
+<div class="card">
+
+<h2>24/7</h2>
+
+<p>Support</p>
+
+</div>
+
+<div class="card">
+
+<h2>100%</h2>
+
+<p>Satisfaction</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LOGIN SYSTEM -->
+
+<div class="login-box" id="loginBox">
+
+<div class="login-content">
+
+<h2>
+
+Login Required
+
+</h2>
+
+<input type="email" id="email" placeholder="Enter Email">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="loginUser()">
+
+Login
+
+</button>
+
+<button onclick="closeLogin()" class="cancel-btn">
+
+Cancel
+
+</button>
+
+<p id="errorText"></p>
+
+</div>
+
+</div>
+
+
+<!-- WHATSAPP BUTTON -->
+
+<a href="https://wa.me/923131918769" class="whatsapp-btn">
+
+💬
+
+</a>
+
+<!-- CALL BUTTON -->
+
+<a href="tel:+923131918769" class="call-btn">
+
+📞
+
+</a>
+
+<marquee direction="left" scrollamount="7"
+bgcolor="black">
+<p><b><i> <h1>More see check in menu ☰ </h1> </i></b></p>
+</marquee>
+
+</a>
+
+<script>
+
+/* MENU */
+
+function openMenu(){
+
+var menu = document.getElementById("menuBox");
+
+if(menu.style.right == "0px"){
+
+menu.style.right = "-300px";
+
+}else{
+
+menu.style.right = "0px";
+
+}
+
+}
+
+/* LOGIN */
+
+setTimeout(function(){
+
+let saved = localStorage.getItem("ywb_login");
+
+if(saved !== "done"){
+
+document.getElementById("loginBox").style.display = "flex";
+
+}
+
+},15000);
+
+function loginUser(){
+
+let email = document.getElementById("email").value;
+
+let password = document.getElementById("password").value;
+
+if(email === "admin@ywb.com" && password === "12345"){
+
+localStorage.setItem("ywb_login","done");
+
+document.getElementById("loginBox").style.display = "none";
+
+alert("Login Successful");
+
+}else{
+
+document.getElementById("errorText").innerHTML = "Incorrect Email Or Password";
+
+}
+
+}
+
+function closeLogin(){
+
+document.getElementById("loginBox").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
